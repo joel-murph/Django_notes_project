@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Notes</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>My Notes</h2>
+
+    <a href="{% url 'add_note' %}">➕ Add Note</a>
+    <br><br>
+
+    {% for note in notes %}
+        <div class="note">
+            <h4>{{ note.title }}</h4>
+            <p>{{ note.content }}</p>
+
+            <div class="note-actions">
+                <a href="{% url 'edit_note' note.id %}">Edit</a>
+                <a href="{% url 'delete_note' note.id %}">Delete</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No notes found.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
